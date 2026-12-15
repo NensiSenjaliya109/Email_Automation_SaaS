@@ -17,5 +17,22 @@ services:
       timeout: 5s
       retries: 5
 
+  backend:
+    build: ./backend
+    container_name: email_automation_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      # Inside Docker, "localhost" is this container itself; use service name "postgres"
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   pgdata:
