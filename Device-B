@@ -1,0 +1,17 @@
+Clone the repo:
+bat
+git clone https://github.com/NensiSenjaliya109/Email_Automation_SaaS.git
+cd Email_Automation_SaaS
+Create a local .env from the template:
+bat
+copy .env.example .env
+(Update any passwords/API keys in .env.)
+Start Docker & install frontend packages:
+bat
+docker compose up -d --build
+(And once frontend/ exists: cd frontend && npm install.)
+3. Daily sync on either device before starting work:
+bat
+git pull
+
+Note on Database Data: GitHub syncs your code and database structure, not the rows inside your local PostgreSQL container. Each device will have its own clean local test database (until Phase 11 when you optionally deploy to a shared cloud database).

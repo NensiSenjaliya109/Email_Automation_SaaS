@@ -7,6 +7,9 @@ class Settings(BaseSettings):
     app_name: str = "AI Email Automation SaaS"
     database_url: str
     frontend_url: str = "http://localhost:3000"
+    jwt_secret_key: str
+    jwt_algorithm: str = "HS256"
+    jwt_expire_minutes: int = 60
 
     model_config = SettingsConfigDict(
         env_file=("../.env", ".env"),
